@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#070b1a">
+    <meta name="description" content="Um toca-discos interativo com músicas sintetizadas, playlists e suporte para seus próprios arquivos de áudio.">
+    <meta name="application-name" content="Toca-discos">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Toca-discos">
+    <meta property="og:description" content="Uma experiência musical inspirada no charme dos discos de vinil.">
+    <meta property="og:url" content="https://paulapsox.github.io/toca-discos/">
+    <meta property="og:image" content="https://paulapsox.github.io/toca-discos/icons/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="pt_BR">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <title>Toca-discos — Música no ritmo do vinil</title>
+    <link rel="preload" href="fonts/dm-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/syne-800.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="bg-wrapper" aria-hidden="true"><div class="vinyl bg-disc" id="bgDisc"></div></div>
+
+    <div class="app">
+        <header class="top glass">
+            <div class="top-main">
+                <a class="brand" href="#/"><span class="vinyl logo"></span><span>Toca-discos</span></a>
+                <nav class="nav" aria-label="Principal">
+                    <a href="#/" data-nav="inicio">Início</a>
+                    <a href="#/busca" data-nav="busca">Buscar</a>
+                    <a href="#/lista/todas" data-nav="lista">Biblioteca</a>
+                    <a href="#/agora" data-nav="agora">Toca-discos</a>
+                </nav>
+                <div class="social" aria-label="Redes sociais">
+                    <a href="https://github.com/paulaPSOx" target="_blank" rel="noopener noreferrer" aria-label="GitHub de Paula Oliveira" title="GitHub"><svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+                    <a href="https://www.linkedin.com/in/oliveiraspaula/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de Paula Oliveira" title="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.12 2.06 2.06 0 010 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+                </div>
+            </div>
+            <div class="top-tools">
+                <label class="searchbox"><input type="search" id="search" placeholder="Buscar músicas ou artistas..." autocomplete="off" aria-label="Buscar músicas ou artistas"></label>
+                <div class="top-actions">
+                    <label class="add">＋ Adicionar músicas<input type="file" id="files" accept="audio/*" multiple hidden></label>
+                    <button class="utility-btn" id="newPlaylist" type="button">＋ Playlist</button>
+                    <button class="utility-btn" id="settingsBtn" type="button" aria-haspopup="dialog">⚙ Ajustes</button>
+                </div>
+                <div class="themes" role="group" aria-label="Tema de cores">
+                    <button data-theme="oceano" style="--a:#38e1ff;--b:#9b6bff" aria-label="Tema oceano" title="Oceano"></button>
+                    <button data-theme="sol" style="--a:#ffb04d;--b:#ff4d8d" aria-label="Tema pôr do sol" title="Pôr do sol"></button>
+                    <button data-theme="floresta" style="--a:#4ade80;--b:#22d3ee" aria-label="Tema floresta" title="Floresta"></button>
+                    <button data-theme="uva" style="--a:#c084fc;--b:#f472b6" aria-label="Tema uva" title="Uva"></button>
+                    <button data-theme="claro" style="--a:#4f6fff;--b:#9b6bff" aria-label="Tema claro" title="Tema claro"></button>
+                </div>
+            </div>
+        </header>
+
+        <main class="content">
+            <div id="view"></div>
+            <section class="nowview" id="nowView" hidden>
+                <div class="plinth">
+                    <div class="turntable">
+                        <div class="platter"><div class="vinyl record" id="record"></div></div>
+                        <div class="arm" id="arm"><i class="rod"></i><i class="pivot"></i><i class="head"></i></div>
+                    </div>
+                </div>
+                <div class="meta"><h1 id="title"></h1><p id="artist"></p></div>
+                <canvas id="visualizer" class="visualizer" width="720" height="100" aria-label="Visualizador de áudio" role="img"></canvas>
+                <div class="queue" id="queueWrap"><h2>Em seguida</h2><div id="queue"></div></div>
+            </section>
+            <footer class="credit glass">
+                <span>Feito por <b>Paula Oliveira</b>. O catálogo interno usa melodias sintetizadas; prévias online dependem da disponibilidade do iTunes.</span>
+                <span class="links"><a href="https://github.com/paulaPSOx" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/oliveiraspaula/" target="_blank" rel="noopener noreferrer">LinkedIn</a></span>
+            </footer>
+        </main>
+
+        <footer class="bar glass">
+            <a class="np" href="#/agora" title="Abrir o toca-discos">
+                <div class="vinyl thumb" id="thumb"></div>
+                <div class="txt"><b id="barTitle"></b><i id="barArtist"></i></div>
+            </a>
+            <div class="center">
+                <div class="btns">
+                    <button class="ico" id="prev" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+                    <button class="play" id="play" aria-label="Tocar"></button>
+                    <button class="ico" id="next" aria-label="Próxima"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+                </div>
+                <div class="seekrow"><span id="cur">0:00</span><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Progresso"><span id="dur">0:00</span></div>
+            </div>
+            <div class="right">
+                <div class="group playback-modes" role="group" aria-label="Modo de reprodução">
+                    <button class="chip" id="shuffleBtn" type="button" aria-pressed="false" title="Ordem aleatória">⇄ Aleatório</button>
+                    <button class="chip" id="repeatBtn" type="button" aria-pressed="false" title="Repetir">↻ Repetir</button>
+                </div>
+                <div class="group" id="speeds" role="group" aria-label="Rotação">
+                    <button class="chip on" data-rpm="33.3">33 rpm</button>
+                    <button class="chip" data-rpm="45">45 rpm</button>
+                </div>
+                <label class="chk"><input type="checkbox" id="crackle" checked> Chiado</label>
+                <label class="volume" title="Volume"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9zM16 8a5 5 0 010 8z"/></svg><input type="range" id="vol" min="0" max="1" step="0.01" value="0.7" aria-label="Volume"></label>
+            </div>
+        </footer>
+    </div>
+
+    <dialog id="settingsDialog" class="settings-dialog">
+        <form method="dialog" class="settings-head"><div><p class="eyebrow">PERSONALIZE</p><h2>Ajustes do toca-discos</h2></div><button class="dialog-close" aria-label="Fechar">×</button></form>
+        <div class="settings-content">
+            <section><h3>Equalizador</h3><p>Personalize a equalização das músicas importadas.</p>
+                <label>Graves <input type="range" id="eqLow" min="-12" max="12" value="0"></label>
+                <label>Médios <input type="range" id="eqMid" min="-12" max="12" value="0"></label>
+                <label>Agudos <input type="range" id="eqHigh" min="-12" max="12" value="0"></label>
+            </section>
+            <section><h3>Temporizador</h3><p>Interromper a reprodução automaticamente.</p>
+                <div class="timer-controls"><input type="number" id="timerMinutes" min="1" max="240" value="30" aria-label="Minutos"><button id="startTimer" type="button">Iniciar</button><button id="cancelTimer" type="button" class="subtle-btn">Cancelar</button></div>
+                <small id="timerStatus" aria-live="polite">Nenhum temporizador ativo.</small>
+            </section>
+            <section><h3>Dados locais</h3><p>Suas músicas e playlists ficam neste navegador.</p>
+                <button id="exportData" type="button" class="subtle-btn">Exportar biblioteca (JSON)</button>
+                <button id="clearData" type="button" class="danger-btn">Limpar dados locais</button>
+            </section>
+        </div>
+    </dialog>
+    <dialog id="playlistDialog" class="settings-dialog compact-dialog">
+        <form method="dialog" class="settings-head"><div><p class="eyebrow">SUA COLEÇÃO</p><h2 id="playlistDialogTitle">Nova playlist</h2></div><button class="dialog-close" aria-label="Fechar">×</button></form>
+        <form id="playlistForm" class="playlist-form">
+            <label>Nome <input id="playlistName" maxlength="40" required placeholder="Minha playlist"></label>
+            <label>Descrição <input id="playlistDescription" maxlength="100" placeholder="Uma seleção especial"></label>
+            <button type="submit">Salvar playlist</button>
+        </form>
+    </dialog>
+    <dialog id="confirmDialog" class="settings-dialog compact-dialog">
+        <div class="settings-head"><div><p class="eyebrow">CONFIRMAR</p><h2>Tem certeza?</h2></div></div>
+        <p id="confirmMessage" class="confirm-message"></p>
+        <div class="confirm-actions">
+            <button type="button" id="confirmCancel" class="subtle-btn">Cancelar</button>
+            <button type="button" id="confirmOk" class="danger-btn">Confirmar</button>
+        </div>
+    </dialog>
+
+    <script src="js/catalog.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/library.js"></script>
+</body>
+</html>
